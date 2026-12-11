@@ -21,7 +21,7 @@ class AppErrorBoundary extends React.Component {
           <section style={{ maxWidth: 520, padding: 32, border: '1px solid #e6e8f0', borderRadius: 20, background: '#fff', boxShadow: '0 18px 60px #20314918' }}>
             <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: '#6755b5' }}>SCHOLARS TRACK</div>
             <h1 style={{ margin: '12px 0 8px', fontSize: 28 }}>The page hit a snag.</h1>
-            <p style={{ color: '#68778a', lineHeight: 1.7 }}>Try reloading the website. If it keeps happening, check the latest deploy log in Netlify for a startup error.</p>
+            <p style={{ color: '#68778a', lineHeight: 1.7 }}>Try reloading the website. If it keeps happening, check the latest deployment log for a startup error.</p>
             <button onClick={() => window.location.reload()} style={{ border: 0, borderRadius: 8, padding: '12px 16px', background: '#264f7b', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>Reload Scholars Track</button>
           </section>
         </main>

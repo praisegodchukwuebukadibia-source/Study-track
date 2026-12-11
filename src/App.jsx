@@ -246,22 +246,19 @@ export default function App() {
       setAuthError('Social sign-in needs the Supabase project URL and publishable key configured. Add them to .env and restart the app.');
       return;
     }
-    const supabaseProvider = provider === 'x' ? 'twitter' : provider;
     try {
       const settingsResponse = await fetch(`${import.meta.env.VITE_SUPABASE_URL.replace(/\/$/, '')}/auth/v1/settings`, {
         headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
       });
       if (settingsResponse.ok) {
         const settings = await settingsResponse.json();
-        if (settings.external?.[supabaseProvider] !== true) {
-          setAuthError(provider === 'x'
-            ? 'X/Twitter sign-in is not enabled in this Supabase project. Enable and save the X/Twitter provider in Supabase Authentication settings.'
-            : `${provider[0].toUpperCase()}${provider.slice(1)} sign-in is not enabled in this Supabase project. Enable and save that provider in Supabase Authentication settings.`);
+        if (settings.external?.google !== true) {
+          setAuthError('Google sign-in is not enabled in this Supabase project. Enable and save Google in Supabase Authentication settings.');
           return;
         }
       }
     } catch {}
-    const { error } = await supabase.auth.signInWithOAuth({ provider: supabaseProvider, options: { redirectTo: window.location.origin } });
+    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
     if (error) setAuthError(error.message);
   };
   const signOut = async () => {
@@ -420,10 +417,8 @@ function Auth({ mode, setMode, onSubmit, onSocialAuth, onBack, darkTheme, onTogg
       <div className="auth-divider"><span>OR CONTINUE WITH</span></div>
       <div className="oauth-options">
         <button className="oauth-google" onClick={() => onSocialAuth('google')}><b className="google-mark">G</b> Google</button>
-        <button onClick={() => onSocialAuth('facebook')}><b className="facebook-mark">f</b> Facebook</button>
-        <button onClick={() => onSocialAuth('x')}><b className="x-mark">𝕏</b> X</button>
       </div>
-      <div className="oauth-message">{supabaseConfigured ? 'Google, Facebook, and X/Twitter require matching providers enabled in Supabase Auth.' : 'Social sign-in requires provider credentials. Add Supabase settings to use Supabase Auth here.'}</div>
+
       <div className="auth-switch">{mode === 'Sign in' ? 'New to Scholars Track?' : 'Already have an account?'} <button onClick={() => {setShowPassword(false);setMode(mode === 'Sign in' ? 'Create account' : 'Sign in');}}>{mode === 'Sign in' ? 'Create an account' : 'Sign in'}</button></div>
       <small className="auth-note">{supabaseConfigured ? 'Supabase Auth secures your account. Study plans sync to your private database row.' : 'Demo accounts stay in this browser. Configure Supabase to enable cloud sign-in and sync.'}</small>
     </div>
