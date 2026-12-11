@@ -1,0 +1,24 @@
+{
+  "name": "scholars-track",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm:auth\" \"vite --host 127.0.0.1 --port 5174\"",
+    "auth": "node server/index.js",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "@vitejs/plugin-react": "latest",
+    "concurrently": "latest",
+    "dotenv": "latest",
+    "express": "latest",
+    "express-session": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "reactjs": "^1.0.0",
+    "vite": "latest"
+  }
+}
