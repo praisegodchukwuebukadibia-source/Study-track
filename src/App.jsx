@@ -258,7 +258,8 @@ export default function App() {
         }
       }
     } catch {}
-    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
+    const authRedirectUrl = `${window.location.origin}/`;
+    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: authRedirectUrl } });
     if (error) setAuthError(error.message);
   };
   const signOut = async () => {
@@ -281,7 +282,8 @@ export default function App() {
     if (supabase) {
       try {
         if (authMode === 'Create account') {
-          const { data: result, error } = await supabase.auth.signUp({ email, password: details.password, options: { emailRedirectTo: window.location.origin, data: { full_name: details.name.trim(), school: details.school.trim() || suggestSchoolFromEmail(email), program: details.program.trim(), year: details.year } } });
+          const authRedirectUrl = `${window.location.origin}/`;
+          const { data: result, error } = await supabase.auth.signUp({ email, password: details.password, options: { emailRedirectTo: authRedirectUrl, data: { full_name: details.name.trim(), school: details.school.trim() || suggestSchoolFromEmail(email), program: details.program.trim(), year: details.year } } });
           if (error) { setAuthError(error.message); return; }
           if (!result.session) { setAuthError('Account created. Check your inbox to confirm your email, then return here to sign in.'); return; }
           await activateSupabaseUser(result.user, 'Account created and connected to Supabase.');
